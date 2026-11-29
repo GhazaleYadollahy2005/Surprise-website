@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سورپرایز مخصوص تو 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Vazirmatn, Tahoma, sans-serif;
+        color: #71364f;
+        background: linear-gradient(145deg, #ffeaf2, #f4a9c5);
+        min-height: 100vh;
+    }
+
+    .page {
+        min-height: 100vh;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 22px 12px;
+        text-align: center;
+    }
+
+    .page.active {
+        display: flex;
+    }
+
+    .card {
+        width: min(920px, 100%);
+        padding: clamp(22px, 4vw, 40px) 16px;
+        background: #fffafdeF;
+        border: 1px solid white;
+        border-radius: 30px;
+        box-shadow: 0 18px 55px #8d31551c;
+    }
+
+    h1 {
+        color: #a83f6c;
+        font-size: clamp(25px, 5vw, 39px);
+        margin: 8px 0 12px;
+    }
+
+    p {
+        font-size: clamp(15px, 3vw, 19px);
+        line-height: 1.9;
+        margin: 10px auto 22px;
+    }
+
+    .eyebrow {
+        color: #bf6d90;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    button {
+        font: 700 15px Vazirmatn, Tahoma;
+        border: 0;
+        border-radius: 30px;
+        padding: 12px 24px;
+        cursor: pointer;
+        box-shadow: 0 7px 20px #a83f6c22;
+        transition: .25s;
+    }
+
+    .primary {
+        background: linear-gradient(135deg, #e878a4, #c74379);
+        color: white;
+    }
+
+    .soft {
+        background: #fff;
+        color: #b44c79;
+        border: 1px solid #efb3cb;
+    }
+
+    button:disabled {
+        opacity: .45;
+        cursor: default;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 13px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    #intro {
+        white-space: pre-line;
+    }
+
+    .tiny-note {
+        font-size: 12px;
+        color: #b77a94;
+        margin-top: 18px;
+    }
+
+    #page2 .card {
+        max-width: 1050px;
+    }
+
+    .prize-grid {
+        direction: ltr;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 11px;
+        max-width: 850px;
+        margin: 20px auto;
+        position: relative;
+    }
+
+    .prize {
+        position: relative;
+        aspect-ratio: 1/1.12;
+        min-width: 0;
+        overflow: hidden;
+        border: 2px solid #fff;
+        border-radius: 16px;
+        background: #f8d5e3;
+        box-shadow: 0 7px 18px #87345320;
+    }
+
+    .prize img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .prize.concealed {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .prize.revealed {
+        opacity: 1;
+        transition: opacity .35s;
+    }
+
+    .prize b {
+        display: none;
+    }
+
+    .pouch-art {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        background: radial-gradient(circle at 40% 30%, #fff5fa, #eab0c9 65%, #d982a7);
+        color: #9e3c67;
+    }
+
+    .pouch-art span {
+        font-size: clamp(35px, 7vw, 60px);
+    }
+
+    .pouch-art small {
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 800;
+    }
+
+    #boxLayer {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 11px;
+        pointer-events: none;
+    }
+
+    .gift {
+        border: 2px solid #fff;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #f7a9c7, #cf4f86);
+        box-shadow: 0 9px 18px #84305245;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(26px, 5vw, 43px);
+        position: relative;
+        cursor: pointer;
+        pointer-events: auto;
+        touch-action: manipulation;
+    }
+
+    .gift:before {
+        content: "";
+        position: absolute;
+        inset: 0 43%;
+        background: #fff5fa55;
+    }
+
+    .gift:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 12px;
+        background: #ffe2ed;
+    }
+
+    .gift span {
+        z-index: 1;
+        filter: drop-shadow(0 2px 3px #84284f55);
+    }
+
+    .gift.chosen {
+        outline: 4px solid #fff;
+        box-shadow: 0 0 0 5px #ce4e84;
+        opacity: 0;
+        transform: translateY(-28px) scale(.82);
+        transition: opacity .45s, transform .45s;
+    }
+
+    #boxLayer.hidden {
+        display: none;
+    }
+
+    #result {
+        min-height: 32px;
+        margin: 10px 0 0;
+        color: #a83f6c;
+        font-size: clamp(18px, 3.5vw, 23px);
+        font-weight: 800;
+    }
+
+    #actions {
+        display: none;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    #page3 .card {
+        max-width: 680px;
+    }
+
+    .heart {
+        font-size: 52px;
+        animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+        50% {
+            transform: scale(1.15);
+        }
+    }
+
+    @media(max-width:520px) {
+
+        .prize-grid,
+        #boxLayer {
+            gap: 6px;
+        }
+
+        .prize,
+        .gift {
+            border-radius: 11px;
+        }
+
+        .gift:after {
+            height: 8px;
+        }
+
+        .prize b {
+            font-size: 10px;
+            padding: 5px 1px;
+        }
+
+        .card {
+            border-radius: 23px;
+        }
+
+    }
+
+    /* Responsive Design */
+
+    html {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        width: 100%;
+        min-width: 320px;
+    }
+
+    .page {
+        width: 100%;
+        min-height: 100vh;
+        padding: clamp(12px, 3vw, 35px);
+    }
+
+    .card {
+        width: min(100%, 1050px);
+        margin: auto;
+        padding: clamp(16px, 3vw, 40px);
+    }
+
+    .prize-grid {
+        width: 100%;
+        max-width: 850px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(6px, 1.2vw, 14px);
+    }
+
+    .prize,
+    .gift {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .prize img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* تبلت و لپ‌تاپ‌های کوچک */
+    @media (max-width: 900px) {
+        .card {
+            max-width: 750px;
+        }
+
+        h1 {
+            font-size: clamp(23px, 4vw, 34px);
+        }
+    }
+
+    /* موبایل */
+    @media (max-width: 600px) {
+
+        .prize-grid,
+        #boxLayer {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            padding: 18px 12px;
+        }
+
+        .buttons,
+        #actions {
+            gap: 8px;
+        }
+
+        button {
+            max-width: 100%;
+            padding: 11px 17px;
+        }
+    }
+
+    .signature {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        direction: ltr;
+        cursor: pointer;
+    }
+
+    .profile-photo {
+        width: 95px;
+        height: 95px;
+        position: relative;
+        flex-shrink: 0;
+        border-radius: 50%;
+        padding: 4px;
+        background: linear-gradient(135deg, #ff174f, #ff9fbd);
+        box-shadow: 0 0 20px #ff4f8b88;
+        transition: transform .4s ease;
+    }
+
+    .profile-photo video {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .signature:hover .profile-photo,
+    .signature.open .profile-photo {
+        transform: scale(1.13);
+    }
+
+    .orbit-heart {
+        position: absolute;
+        font-size: 17px;
+        animation: orbit 4s linear infinite;
+        pointer-events: none;
+    }
+
+    .heart-one {
+        top: -8px;
+        left: 35px;
+    }
+
+    .heart-two {
+        right: -9px;
+        top: 30px;
+        animation-delay: -1s;
+    }
+
+    .heart-three {
+        bottom: -8px;
+        left: 35px;
+        animation-delay: -2s;
+    }
+
+    .heart-four {
+        left: -9px;
+        top: 30px;
+        animation-delay: -3s;
+    }
+
+    @keyframes orbit {
+        from {
+            transform: rotate(0deg) translateX(8px) rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg) translateX(8px) rotate(-360deg);
+        }
+    }
+
+    .signature-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        opacity: 0;
+        transform: translateX(-15px);
+        pointer-events: none;
+        transition: opacity .4s ease, transform .4s ease;
+    }
+
+    .signature-info h3 {
+        color: #a82f60;
+        font-size: 17px;
+        margin: 0 0 4px;
+    }
+
+    .signature-info a {
+        color: #9b4267;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .signature-info a:hover {
+        color: #ed3979;
+    }
+
+    .signature:hover .signature-info,
+    .signature.open .signature-info {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+    }
+
+    #flyingHeart {
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        font-size: 18px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+
+        .signature {
+            bottom: 15px;
+            left: 12px;
+            gap: 9px;
+        }
+
+        .profile-photo {
+            width: 70px;
+            height: 70px;
+        }
+
+        .signature-info h3 {
+            font-size: 13px;
+        }
+
+        .signature-info a {
+            font-size: 11px;
+        }
+    }
+    .social-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.social-name {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: #333;
+  font-weight: bold;
+}
+
+.arrow {
+  color: red;
+  font-size: 20px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: 0.3s;
+}
+
+.social-address {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #555;
+}
+
+.social-item.active .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.social-item.active .social-address {
+  display: flex;
+}
+
+.social-address button {
+  border: none;
+  background: #ffe1e8;
+  border-radius: 6px;
+  padding: 5px 7px;
+  cursor: pointer;
+}
+</style>
+
+<body>
+
+    <section class="page active" id="page1">
+        <div class="card">
+
+            <div class="eyebrow">یه پیام مخصوص تو 💌</div>
+
+            <h1>سلام عزیزم</h1>
+
+            <p id="intro">چیزایی که دوست دارمو گذاشتم داخل باکسا
+                هرکدوم انتخاب کردی باید برام بخری 😌</p>
+
+            <div class="buttons">
+                <button class="soft" id="noBtn">غلط کردم</button>
+                <button class="primary" id="yesBtn">چشم عشقم 💗</button>
+            </div>
+
+            <div class="tiny-note">فقط یکی از دکمه‌ها انتخاب درستیه! 😉</div>
+
+        </div>
+    </section>
+
+
+    <section class="page" id="page2">
+        <div class="card">
+
+            <div class="eyebrow">مرحله‌ی انتخاب هدیه 🎀</div>
+
+            <h1>جایزه‌هاتو ببین!</h1>
+
+            <p>اول همه‌ی جایزه‌ها رو ببین؛ بعد باکس‌ها رو قاطی می‌کنیم...</p>
+
+            <div class="prize-grid" id="prizeGrid">
+
+                <article class="prize">
+                    <img src="assets/i phone 18.jpg" alt="آیفون چری">
+                    <b>آیفون چری</b>
+                </article>
+
+                <article class="prize">
+                    <img src="assets/Pastil.jpg" alt="پاستیل شکری">
+                    <b>پاستیل شکری</b>
+                </article>
+
+                <article class="prize">
+                    <div class="pouch-art">
+                        <span>🛍️</span>
+                        <small>POUCH</small>
+                    </div>
+                    <b>پوچ</b>
+                </article>
+
+                <article class="prize">
+                    <img src="assets/Gold.jpg" alt="طلا">
+                    <b>طلا</b>
+                </article>
+
+                <article class="prize">
+                    <img src="assets/game.jpg" alt="دیت شهربازی">
+                    <b>دیت شهربازی</b>
+                </article>
+
+                <article class="prize">
+                    <div class="pouch-art">
+                        <span>🛍️</span>
+                        <small>POUCH</small>
+                    </div>
+                    <b>پوچ</b>
+                </article>
+
+                <article class="prize">
+                    <img src="assets/Flower.jpg" alt="گل">
+                    <b>گل</b>
+                </article>
+
+                <article class="prize">
+                    <img src="assets/car.jpg" alt="بنز">
+                    <b>بنز</b>
+                </article>
+
+                <div id="boxLayer"></div>
+
+            </div>
+
+            <button class="primary" id="startBtn">شروع کن ✨</button>
+
+            <div id="result"></div>
+
+            <div id="actions">
+
+                <button class="primary" id="buyBtn">
+                    چشم عشقم می‌خرم 💗
+                </button>
+
+                <button class="soft" id="chanceBtn">
+                    یه شانس دوم بده
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="page" id="page3">
+        <div class="card">
+
+            <div class="heart">💗</div>
+
+            <h1>دختر خوشگل خوشحال باشه</h1>
+
+            <p>تو رم خوشحال می‌کنه 🥹</p>
+
+        </div>
+    </section>
+    <div class="signature" id="signature">
+
+        <div class="profile-photo">
+            <video src="assets/signature.mp.mp4" autoplay muted loop playsinline>
+            </video>
+
+            <div class="orbit-heart heart-one">❤️</div>
+            <div class="orbit-heart heart-two">❤️</div>
+            <div class="orbit-heart heart-three">💗</div>
+            <div class="orbit-heart heart-four">❤️</div>
+        </div>
+
+        <div class="social-list">
+
+            <div class="social-item">
+                <button class="social-name" onclick="toggleSocial(this)">
+                    Instagram
+                </button>
+                <span class="arrow">➜</span>
+                <div class="social-address">
+                    <span>@ghazale.dev</span>
+                    <button onclick="copyAddress(this)">📋</button>
+                </div>
+            </div>
+
+            <div class="social-item">
+                <button class="social-name" onclick="toggleSocial(this)">
+                    GitHub
+                </button>
+                <span class="arrow">➜</span>
+                <div class="social-address">
+                    <span>GhazaleYadollahy2005</span>
+                    <button onclick="copyAddress(this)">📋</button>
+                </div>
+            </div>
+
+            <div class="social-item">
+                <button class="social-name" onclick="toggleSocial(this)">
+                    LinkedIn
+                </button>
+                <span class="arrow">➜</span>
+                <div class="social-address">
+                    <span>ghazal-yadollahi-500a5742a</span>
+                    <button onclick="copyAddress(this)">📋</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="flyingHeart">❤️</div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
